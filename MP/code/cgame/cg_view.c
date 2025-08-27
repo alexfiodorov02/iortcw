@@ -30,6 +30,8 @@ If you have questions concerning this license or the applicable additional terms
 // for a 3D rendering
 #include "cg_local.h"
 
+#include "cg_aimassist.h"
+
 //========================
 extern int notebookModel;
 //========================
@@ -683,6 +685,10 @@ static void CG_OffsetFirstPersonView( void ) {
 	CG_StepOffset();
 
 	CG_ZoomSway();
+	// Aim Assist: apply aim assist correction to view angles
+	#include "cg_aimassist.h"
+	CG_AimAssist_Update();
+	CG_AimAssist_Apply(angles);
 
 	// adjust for 'lean'
 	if ( cg.predictedPlayerState.leanf != 0 ) {
